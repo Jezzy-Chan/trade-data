@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: trade-data
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://192.168.16.100:5432/quant_trade}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:}
+    driver-class-name: ${POSTGRES_DRIVER:org.postgresql.Driver}
+    hikari:
+      pool-name: trade-data-pool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+  jdbc:
+    template:
+      query-timeout: 5s
+
+market:
+  api:
+    max-qps: ${MARKET_API_MAX_QPS:50}
+    max-concurrency: ${MARKET_API_MAX_CONCURRENCY:128}
+    connect-timeout-ms: ${MARKET_API_CONNECT_TIMEOUT_MS:3000}
+    response-timeout-ms: ${MARKET_API_RESPONSE_TIMEOUT_MS:10000}
+    retry-max-attempts: ${MARKET_API_RETRY_MAX_ATTEMPTS:5}
+    retry-initial-backoff-ms: ${MARKET_API_RETRY_INITIAL_BACKOFF_MS:200}
+    retry-max-backoff-ms: ${MARKET_API_RETRY_MAX_BACKOFF_MS:5000}
+    retry-jitter-factor: ${MARKET_API_RETRY_JITTER_FACTOR:0.5}
+    auth-token: ${MARKET_API_AUTH_TOKEN:}
+  batch:
+    queue-capacity: ${MARKET_BATCH_QUEUE_CAPACITY:200000}
+    flush-size: ${MARKET_BATCH_FLUSH_SIZE:1000}
+    flush-interval-ms: ${MARKET_BATCH_FLUSH_INTERVAL_MS:200}
+  data-source:
+    eastmoney:
+      enabled: true
+    tencent:
+      enabled: true
+    sina:
+      enabled: true
+    netease:
+      enabled: true
